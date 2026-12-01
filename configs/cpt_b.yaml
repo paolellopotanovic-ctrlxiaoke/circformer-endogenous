@@ -1,0 +1,28 @@
+{
+  "model": {
+    "width": 768,
+    "heads": 12,
+    "layers": 12,
+    "ffn_width": 3072,
+    "vocab_size": 10,
+    "position": "harmonic",
+    "attention_backend": "flash_varlen",
+    "structure": true,
+    "dropout": 0.1,
+    "checkpointing": true
+  },
+  "training": {
+    "seed": 42,
+    "bf16": true,
+    "token_budget": 16384,
+    "top_k": 8,
+    "max_length": 8192,
+    "epochs": 3,
+    "gradient_accumulation": 1,
+    "task": "mlm",
+    "learning_rate": 5e-05,
+    "adaptation": "full",
+    "structure_mode": "circular_bpp",
+    "opening_weight": 0.5
+  }
+}

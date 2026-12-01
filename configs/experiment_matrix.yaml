@@ -1,0 +1,615 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "arms": [
+    {
+      "id": "M1-A0-reporter",
+      "title": "structRFM absolute / length-matched L0",
+      "requires": [
+        "structrfm",
+        "fixed_split"
+      ],
+      "config": "reporter.yaml",
+      "model": {
+        "position": "absolute",
+        "structure": false
+      },
+      "training": {
+        "structure_mode": null,
+        "max_length": 514
+      }
+    },
+    {
+      "id": "M1-A0-sites",
+      "title": "structRFM absolute / length-matched L0",
+      "requires": [
+        "structrfm",
+        "fixed_split"
+      ],
+      "config": "sites.yaml",
+      "model": {
+        "position": "absolute",
+        "structure": false
+      },
+      "training": {
+        "structure_mode": null,
+        "max_length": 514
+      }
+    },
+    {
+      "id": "M1-A1-reporter",
+      "title": "EVA causal L0",
+      "requires": [
+        "eva_145m_predictions",
+        "fixed_split"
+      ],
+      "external": "EVA-145M"
+    },
+    {
+      "id": "M1-A1-sites",
+      "title": "EVA causal L0",
+      "requires": [
+        "eva_145m_predictions",
+        "fixed_split"
+      ],
+      "external": "EVA-145M"
+    },
+    {
+      "id": "M1-A2-reporter",
+      "title": "EVA causal K=8 rotation TTA",
+      "requires": [
+        "eva_145m_predictions",
+        "fixed_split"
+      ],
+      "external": "EVA-145M"
+    },
+    {
+      "id": "M1-A2-sites",
+      "title": "EVA causal K=8 rotation TTA",
+      "requires": [
+        "eva_145m_predictions",
+        "fixed_split"
+      ],
+      "external": "EVA-145M"
+    },
+    {
+      "id": "M1-A3-reporter",
+      "title": "NoPos plus circular BPP",
+      "requires": [
+        "structrfm",
+        "fixed_split"
+      ],
+      "config": "reporter.yaml",
+      "model": {
+        "position": "none",
+        "structure": true
+      },
+      "training": {
+        "structure_mode": "mixed_bpp"
+      }
+    },
+    {
+      "id": "M1-A3-sites",
+      "title": "NoPos plus circular BPP",
+      "requires": [
+        "structrfm",
+        "fixed_split"
+      ],
+      "config": "sites.yaml",
+      "model": {
+        "position": "none",
+        "structure": true
+      },
+      "training": {
+        "structure_mode": "mixed_bpp"
+      }
+    },
+    {
+      "id": "M1-A4-reporter",
+      "title": "Local circular convolution",
+      "requires": [
+        "structrfm",
+        "fixed_split"
+      ],
+      "config": "reporter.yaml",
+      "model": {
+        "position": "local",
+        "structure": true
+      },
+      "training": {
+        "structure_mode": "mixed_bpp"
+      }
+    },
+    {
+      "id": "M1-A4-sites",
+      "title": "Local circular convolution",
+      "requires": [
+        "structrfm",
+        "fixed_split"
+      ],
+      "config": "sites.yaml",
+      "model": {
+        "position": "local",
+        "structure": true
+      },
+      "training": {
+        "structure_mode": "mixed_bpp"
+      }
+    },
+    {
+      "id": "M1-Ours-reporter",
+      "title": "Harmonic circular RoPE",
+      "requires": [
+        "structrfm",
+        "fixed_split"
+      ],
+      "config": "reporter.yaml",
+      "model": {
+        "position": "harmonic",
+        "structure": true
+      },
+      "training": {
+        "structure_mode": "mixed_bpp"
+      }
+    },
+    {
+      "id": "M1-Ours-sites",
+      "title": "Harmonic circular RoPE",
+      "requires": [
+        "structrfm",
+        "fixed_split"
+      ],
+      "config": "sites.yaml",
+      "model": {
+        "position": "harmonic",
+        "structure": true
+      },
+      "training": {
+        "structure_mode": "mixed_bpp"
+      }
+    },
+    {
+      "id": "M2-S0",
+      "title": "Sequence only",
+      "requires": [
+        "cpt_b",
+        "fixed_split",
+        "bpp_noLP1"
+      ],
+      "config": "reporter.yaml",
+      "model": {
+        "structure": false
+      },
+      "training": {
+        "structure_mode": null,
+        "eval_structure_mode": null
+      }
+    },
+    {
+      "id": "M2-S1",
+      "title": "Distilled sequence-only inference",
+      "requires": [
+        "cpt_b",
+        "fixed_split",
+        "bpp_noLP1"
+      ],
+      "config": "reporter.yaml",
+      "model": {
+        "structure": true
+      },
+      "training": {
+        "structure_mode": "circular_bpp",
+        "eval_structure_mode": null
+      }
+    },
+    {
+      "id": "M2-S2",
+      "title": "Linear folding graph",
+      "requires": [
+        "cpt_b",
+        "fixed_split",
+        "bpp_noLP1"
+      ],
+      "config": "reporter.yaml",
+      "model": {
+        "structure": true
+      },
+      "training": {
+        "structure_mode": "linear_bpp"
+      }
+    },
+    {
+      "id": "M2-S3",
+      "title": "Circular folding graph",
+      "requires": [
+        "cpt_b",
+        "fixed_split",
+        "bpp_noLP1"
+      ],
+      "config": "reporter.yaml",
+      "model": {
+        "structure": true
+      },
+      "training": {
+        "structure_mode": "circular_bpp"
+      }
+    },
+    {
+      "id": "M2-S3-noLP0",
+      "title": "Circular folding graph with lonely pairs",
+      "requires": [
+        "cpt_b",
+        "fixed_split",
+        "bpp_noLP0"
+      ],
+      "config": "reporter.yaml",
+      "model": {
+        "structure": true
+      },
+      "training": {
+        "structure_mode": "circular_bpp"
+      }
+    },
+    {
+      "id": "M2-S4-k2",
+      "title": "Circular folding Top-2",
+      "requires": [
+        "cpt_b",
+        "fixed_split",
+        "bpp_noLP1"
+      ],
+      "config": "reporter.yaml",
+      "model": {
+        "structure": true
+      },
+      "training": {
+        "structure_mode": "circular_bpp",
+        "top_k": 2
+      }
+    },
+    {
+      "id": "M2-S4-k4",
+      "title": "Circular folding Top-4",
+      "requires": [
+        "cpt_b",
+        "fixed_split",
+        "bpp_noLP1"
+      ],
+      "config": "reporter.yaml",
+      "model": {
+        "structure": true
+      },
+      "training": {
+        "structure_mode": "circular_bpp",
+        "top_k": 4
+      }
+    },
+    {
+      "id": "M2-S4-k8",
+      "title": "Circular folding Top-8",
+      "requires": [
+        "cpt_b",
+        "fixed_split",
+        "bpp_noLP1"
+      ],
+      "config": "reporter.yaml",
+      "model": {
+        "structure": true
+      },
+      "training": {
+        "structure_mode": "circular_bpp",
+        "top_k": 8
+      }
+    },
+    {
+      "id": "M2-S4-k16",
+      "title": "Circular folding Top-16",
+      "requires": [
+        "cpt_b",
+        "fixed_split",
+        "bpp_noLP1"
+      ],
+      "config": "reporter.yaml",
+      "model": {
+        "structure": true
+      },
+      "training": {
+        "structure_mode": "circular_bpp",
+        "top_k": 16
+      }
+    },
+    {
+      "id": "M3-P0-RNA-FM",
+      "title": "External reporter comparator RNA-FM",
+      "requires": [
+        "external_predictions",
+        "exposure_manifest",
+        "fixed_split"
+      ],
+      "external": "RNA-FM"
+    },
+    {
+      "id": "M3-P0-UTR-LM",
+      "title": "External reporter comparator UTR-LM",
+      "requires": [
+        "external_predictions",
+        "exposure_manifest",
+        "fixed_split"
+      ],
+      "external": "UTR-LM"
+    },
+    {
+      "id": "M3-P0-EVA",
+      "title": "External reporter comparator EVA",
+      "requires": [
+        "external_predictions",
+        "exposure_manifest",
+        "fixed_split"
+      ],
+      "external": "EVA"
+    },
+    {
+      "id": "M3-P0-IRES-LM",
+      "title": "External reporter comparator IRES-LM",
+      "requires": [
+        "external_predictions",
+        "exposure_manifest",
+        "fixed_split"
+      ],
+      "external": "IRES-LM"
+    },
+    {
+      "id": "M3-P0-IRESeek",
+      "title": "External reporter comparator IRESeek",
+      "requires": [
+        "external_predictions",
+        "exposure_manifest",
+        "fixed_split"
+      ],
+      "external": "IRESeek"
+    },
+    {
+      "id": "M3-P0-DeepCIP",
+      "title": "External reporter comparator DeepCIP",
+      "requires": [
+        "external_predictions",
+        "exposure_manifest",
+        "fixed_split"
+      ],
+      "external": "DeepCIP"
+    },
+    {
+      "id": "M3-P0-structRFM",
+      "title": "Frozen mean/BCE",
+      "requires": [
+        "structrfm",
+        "fixed_split"
+      ],
+      "config": "reporter.yaml",
+      "training": {
+        "pooling": "mean",
+        "adaptation": "frozen",
+        "reporter_loss": "binary"
+      }
+    },
+    {
+      "id": "M3-P1",
+      "title": "Frozen H1/BCE",
+      "requires": [
+        "structrfm",
+        "fixed_split"
+      ],
+      "config": "reporter.yaml",
+      "training": {
+        "adaptation": "frozen",
+        "reporter_loss": "binary"
+      }
+    },
+    {
+      "id": "M3-P2-lora",
+      "title": "LoRA-32 H1/BCE",
+      "requires": [
+        "structrfm",
+        "fixed_split"
+      ],
+      "config": "reporter.yaml",
+      "training": {
+        "adaptation": "lora",
+        "reporter_loss": "binary"
+      }
+    },
+    {
+      "id": "M3-P2-full",
+      "title": "Full H1/BCE",
+      "requires": [
+        "structrfm",
+        "fixed_split"
+      ],
+      "config": "reporter.yaml",
+      "training": {
+        "adaptation": "full",
+        "reporter_loss": "binary"
+      }
+    },
+    {
+      "id": "M3-P3",
+      "title": "No CPT H1/continuous + BCE",
+      "requires": [
+        "structrfm",
+        "fixed_split"
+      ],
+      "config": "reporter.yaml",
+      "training": {
+        "reporter_loss": "joint"
+      }
+    },
+    {
+      "id": "M3-P4",
+      "title": "CPT H1/continuous + BCE",
+      "requires": [
+        "cpt_b",
+        "fixed_split"
+      ],
+      "config": "reporter.yaml",
+      "training": {
+        "reporter_loss": "joint"
+      }
+    },
+    {
+      "id": "M3-P5",
+      "title": "CPT dual reporter endpoints",
+      "requires": [
+        "cpt_b",
+        "bpp_noLP1",
+        "calibrated_pairs",
+        "fixed_split"
+      ],
+      "config": "reporter.yaml",
+      "training": {
+        "reporter_loss": "dual",
+        "structure_mode": "mixed_bpp"
+      }
+    },
+    {
+      "id": "M4-R0-uniform",
+      "title": "Uniform random tie expectation",
+      "requires": [
+        "fixed_split",
+        "observed_orf_coordinates"
+      ]
+    },
+    {
+      "id": "M4-R0-longest",
+      "title": "Longest observed ORF",
+      "requires": [
+        "fixed_split",
+        "observed_orf_coordinates"
+      ]
+    },
+    {
+      "id": "M4-R1-circASbase",
+      "title": "circASbase native proxy",
+      "requires": [
+        "fixed_split",
+        "observed_orf_coordinates"
+      ],
+      "external": "circASbase"
+    },
+    {
+      "id": "M4-R1-TransCirc",
+      "title": "TransCirc 2 native proxy",
+      "requires": [
+        "fixed_split",
+        "observed_orf_coordinates"
+      ],
+      "external": "TransCirc 2"
+    },
+    {
+      "id": "M4-R2-IRES-LM",
+      "title": "IRES-LM circular windows",
+      "requires": [
+        "fixed_split",
+        "observed_orf_coordinates"
+      ],
+      "external": "IRES-LM"
+    },
+    {
+      "id": "M4-R2-IRESeek",
+      "title": "IRESeek circular windows",
+      "requires": [
+        "fixed_split",
+        "observed_orf_coordinates"
+      ],
+      "external": "IRESeek"
+    },
+    {
+      "id": "M4-R3-L0",
+      "title": "TranslationAI linear view",
+      "requires": [
+        "fixed_split",
+        "observed_orf_coordinates"
+      ],
+      "external": "TranslationAI"
+    },
+    {
+      "id": "M4-R3-L1",
+      "title": "TranslationAI circular context",
+      "requires": [
+        "fixed_split",
+        "observed_orf_coordinates"
+      ],
+      "external": "TranslationAI"
+    },
+    {
+      "id": "M4-R4-sites",
+      "title": "Linear sites warmup and transfer",
+      "requires": [
+        "structrfm",
+        "refseq_gencode",
+        "fixed_split"
+      ],
+      "config": "sites.yaml"
+    },
+    {
+      "id": "M4-R4",
+      "title": "Uncoupled site score and crossing ORFs",
+      "requires": [
+        "M4-R4-sites",
+        "fixed_split"
+      ],
+      "config": "rpf.yaml",
+      "training": {
+        "couple": false,
+        "structure_mode": null,
+        "epochs": 0
+      }
+    },
+    {
+      "id": "M4-R5",
+      "title": "Coupled endogenous RPF objective",
+      "requires": [
+        "M4-R4-sites",
+        "cpt_b",
+        "riboCIRC_assays",
+        "bpp_noLP1",
+        "fixed_split"
+      ],
+      "config": "rpf.yaml"
+    },
+    {
+      "id": "M5-cut",
+      "title": "Storage cut distance",
+      "requires": [
+        "paired_prediction_artifacts",
+        "fixed_split"
+      ]
+    },
+    {
+      "id": "M5-orf",
+      "title": "ORF reading-frame topology and single AUG",
+      "requires": [
+        "paired_prediction_artifacts",
+        "fixed_split"
+      ]
+    },
+    {
+      "id": "M5-scale",
+      "title": "Length by cross-BSJ BPP density",
+      "requires": [
+        "paired_prediction_artifacts",
+        "fixed_split"
+      ]
+    },
+    {
+      "id": "M5-atlas",
+      "title": "Observed candidate reannotation",
+      "requires": [
+        "paired_prediction_artifacts",
+        "fixed_split"
+      ]
+    }
+  ]
+}

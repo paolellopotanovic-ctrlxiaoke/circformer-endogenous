@@ -1,0 +1,21 @@
+{
+  "model": {
+    "width": 32,
+    "heads": 4,
+    "layers": 2,
+    "ffn_width": 64,
+    "vocab_size": 5,
+    "dropout": 0.0,
+    "checkpointing": false
+  },
+  "training": {
+    "task": "reporter",
+    "max_length": 256,
+    "token_budget": 256,
+    "learning_rate": 0.001,
+    "seed": 42,
+    "epochs": 1,
+    "reporter_loss": "dual",
+    "structure_mode": "circular_bpp"
+  }
+}

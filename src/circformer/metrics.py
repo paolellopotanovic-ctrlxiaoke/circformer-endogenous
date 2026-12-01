@@ -1,7 +1,6 @@
 """Prediction joins, grouped intervals, and diagnostic slices."""
 from collections import defaultdict
-from pathlib import Path
-import json
+from math import comb
 
 import numpy as np
 
@@ -56,13 +55,16 @@ def exact_orf_hits(row, prediction):
         return None
     ordered = sorted(prediction.get('orfs', []), key=lambda r: -r['score'])
     result = {1: 0., 3: 0., 'mrr': 0.}
-    for position, candidate in enumerate(ordered):
+    for candidate in ordered:
         if (candidate['start'], candidate.get('stop')) in truth:
             lower = sum(r['score'] > candidate['score'] for r in ordered)
             ties = sum(r['score'] == candidate['score'] for r in ordered)
-            first = range(lower + 1, lower + ties + 1)
-            result = {k: sum(rank <= k for rank in first) / ties for k in (1, 3)}
-            result['mrr'] = sum(1 / rank for rank in first) / ties
+            compatible = sum(r['score'] == candidate['score'] and (r['start'], r.get('stop')) in truth for r in ordered)
+            possible = comb(ties, compatible)
+            first = range(1, ties - compatible + 2)
+            weighted = [(lower + offset, comb(ties - offset, compatible - 1) / possible) for offset in first]
+            result = {k: sum(p for rank, p in weighted if rank <= k) for k in (1, 3)}
+            result['mrr'] = sum(p / rank for rank, p in weighted)
             break
     return result
 

@@ -40,11 +40,13 @@ def parser():
     gate.add_argument('--init-bert')
     gate.add_argument('--checkpoint')
     gate.add_argument('--production', action='store_true')
+    gate.add_argument('--stress-structure', action='store_true')
     run = sub.add_parser('train')
     for name in ('config', 'dataset', 'eligibility', 'output'):
         run.add_argument('--' + name, required=True)
     run.add_argument('--checkpoint')
     run.add_argument('--init-bert')
+    run.add_argument('--reporter-init')
     run.add_argument('--fixture', action='store_true')
     prediction = sub.add_parser('predict')
     for name in ('checkpoint', 'dataset', 'eligibility', 'output'):
@@ -89,13 +91,13 @@ def run(args):
         return {key: value for key, value in result.items() if key != 'train_allowed_ids'}
     if c == 'rotation-gate':
         result = rotation_gate(read_config(args.config), args.output, checkpoint=args.checkpoint,
-                               bert=args.init_bert, production=args.production)
+                               bert=args.init_bert, production=args.production, stress_structure=args.stress_structure)
         if result['status'] != 'passed':
             raise SystemExit(f'Rotation gate failed. See {args.output}')
         return result
     if c == 'train':
         return train(read_config(args.config), args.dataset, args.eligibility, args.output,
-                     checkpoint=args.checkpoint, bert=args.init_bert, fixture=args.fixture)
+                     checkpoint=args.checkpoint, bert=args.init_bert, reporter_init=args.reporter_init, fixture=args.fixture)
     if c == 'predict':
         return evaluate(args.checkpoint, args.dataset, args.eligibility, args.split, args.output,
                         fixture=args.fixture, backend=args.backend,

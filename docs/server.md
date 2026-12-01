@@ -10,7 +10,7 @@ python -m pip install flash-attn --no-build-isolation
 python -m unittest discover -s tests -v
 ```
 
-使用 structRFM 官方预训练权重，已知的制品修订为 `5fca714bd82815c65a83d12d008a7b217ae57224`。权重目录需有 `config.json`、`tokenizer.json` 和 `model.safetensors`。导入回执记录 SHA-256 及映射张量数。基准的原始版本和暴露清单单独冻结。[structRFM 官方制品](https://huggingface.co/heqin-zhu/structRFM/tree/5fca714bd82815c65a83d12d008a7b217ae57224)
+使用 structRFM 官方预训练权重，已知的制品修订为 `5fca714bd82815c65a83d12d008a7b217ae57224`。已核对该版本权重的 SHA-256 为 `f6fb2c0770e5d4f5b19bdc899572d36b0d0873776b720c973ca508de6b56adfb`。权重目录需有 `config.json`、`tokenizer.json` 和 `model.safetensors`。导入回执记录 SHA-256 及映射张量数。基准的原始版本和暴露清单单独冻结。[structRFM 官方制品](https://huggingface.co/heqin-zhu/structRFM/tree/5fca714bd82815c65a83d12d008a7b217ae57224)
 
 ## 数据准备
 
@@ -27,7 +27,7 @@ circformer audit --dataset data/fold0.bpp.jsonl --seeds data/ms29_host_gene_excl
 
 ## 门禁与各实验线
 
-**Gate 0** 保存数据排他回执和 GPU 几何回执。下列命令用随机输入验证坐标与数值一致性，用规定长度测真实算子吞吐。数据回执仍需逐折审核。
+**Gate 0** 保存数据排他回执和 GPU 几何回执。下列命令用随机输入验证坐标与数值一致性，用规定长度测真实算子吞吐。数据回执仍需逐折审核。另用 `--stress-structure` 检查非零结构门的数值稳定性。该模式写独立回执，不作为零门初始化回执。
 
 ```bash
 circformer rotation-gate --production --config configs/cpt_b.yaml --init-bert checkpoints/structrfm --output runs/gate_0.json
@@ -44,7 +44,7 @@ circformer report --dataset data/fold0.bpp.jsonl --predictions runs/m3-p3-42/fol
 
 **Gate 2** 顺序训练 `configs/cpt_a.yaml` 和 `configs/cpt_b.yaml`。CPT-A 从 structRFM 初始化，CPT-B 从 CPT-A 检查点初始化。CPT 使用的全量或代表性子集及上限由服务端数据包控制。获得两个阶段的训练回执和权重后，执行人写入 `gate_2.json`，使用 `scope=production_stage_2` 与 `status=passed`。
 
-**Gate 3** 运行 M2、P4/P5、R5 和 M5。R5 以 H2 权重开始下游训练。要测试 CPT 加 H2 的增益，先从 CPT-B 继续线性位点预热，再传给 R5。组簇配对比较使用 `report --baseline`，默认 1,000 次重采样。重注释切片用验证集定阈后给 `report --threshold`。预测候选保留来源和坐标。
+**Gate 3** 运行 M2、P4/P5、R5 和 M5。R5 以 H2 权重开始下游训练，并通过 `--reporter-init` 加载 P4 或 P5 的 H1 查询头。要测试 CPT 加 H2 的增益，先从 CPT-B 继续线性位点预热，再传给 R5。组簇配对比较使用 `report --baseline`，默认 1,000 次重采样。重注释切片用验证集定阈后给 `report --threshold`。预测候选保留来源和坐标。
 
 ## 对照的执行边界
 

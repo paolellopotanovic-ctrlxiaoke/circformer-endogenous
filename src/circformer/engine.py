@@ -1,5 +1,5 @@
 """Training and evaluation of audited, observed records."""
-from contextlib import nullcontext
+from contextlib import closing, nullcontext
 from dataclasses import asdict
 import json
 import os
@@ -99,7 +99,7 @@ def pack_on(records, vocabulary, training, device, *, evaluation=False):
     return pack(records, vocabulary, training.get('top_k', 8) if mode else 0, mode).to(device), bool(mode)
 
 
-def train(config, dataset_path, receipt_path, output, *, checkpoint=None, bert=None, fixture=False):
+def train(config, dataset_path, receipt_path, output, *, checkpoint=None, bert=None, reporter_init=None, fixture=False):
     training = config['training']
     device, rank, world = distributed_device()
     dataset = None
@@ -112,6 +112,18 @@ def train(config, dataset_path, receipt_path, output, *, checkpoint=None, bert=N
             raise ValueError('Supply the pinned initial backbone or a prior stage checkpoint')
         config = {**config, 'training': {**training, '_fixture_scope': fixture}}
         model, vocabulary, initialization = load_model(config, checkpoint, bert)
+        reporter_receipt = None
+        if reporter_init:
+            payload = torch.load(reporter_init, map_location='cpu', weights_only=True)
+            if training['task'] != 'rpf' or not model.couple or payload['report']['task'] != 'reporter':
+                raise ValueError('A reporter head can initialize a coupled RPF run from a reporter checkpoint')
+            if payload['report']['fixture'] is not fixture or payload['vocabulary'] != vocabulary:
+                raise ValueError('Reporter checkpoint must match vocabulary and data scope')
+            if payload['config']['training'].get('pooling', 'queries') != 'queries':
+                raise ValueError('Coupled RPF requires the trained query pooling head')
+            head = {name.removeprefix('reporter.'): value for name, value in payload['model'].items() if name.startswith('reporter.')}
+            model.reporter.load_state_dict(head)
+            reporter_receipt = {'sha256': file_sha(reporter_init), 'scope': 'reporter_head'}
         model.to(device)
         wrapped = DistributedDataParallel(model, device_ids=[device.index] if device.type == 'cuda' else None,
                                           find_unused_parameters=True) if world > 1 else model
@@ -169,7 +181,7 @@ def train(config, dataset_path, receipt_path, output, *, checkpoint=None, bert=N
             raise ValueError('No batches supplied usable supervision')
         report = {'task': task, 'seed': seed, 'world_size': world, 'steps_per_rank': steps, 'empty_batches_per_rank': skips,
                   'dataset_sha256': file_sha(dataset_path), 'eligibility_sha256': file_sha(receipt_path),
-                  'fixture': fixture}
+                  'fixture': fixture, 'reporter_initialization': reporter_receipt}
         aggregate = torch.tensor(total_loss, dtype=torch.float64, device=device)
         if world > 1:
             dist.all_reduce(aggregate)
@@ -226,7 +238,6 @@ def evaluate(checkpoint, dataset_path, receipt_path, split, output, *, fixture=F
     model = model.to(device).eval()
     path = Path(output)
     path.parent.mkdir(parents=True, exist_ok=True)
-    from contextlib import closing
     with closing(dataset), path.open('w') as stream:
         for indices in batches(dataset, training, 42, split):
             records = [dataset[i] for i in indices]

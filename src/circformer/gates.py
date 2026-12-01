@@ -4,7 +4,7 @@ import time
 
 import torch
 
-from .config import DEFAULT_VOCABULARY, write_json
+from .config import write_json
 from .data import pack
 from .engine import load_model
 from .tasks import score_observed_orfs
@@ -20,7 +20,7 @@ def make_row(length, generator):
 
 
 @torch.inference_mode()
-def rotation_gate(config, output, *, checkpoint=None, bert=None, production=False):
+def rotation_gate(config, output, *, checkpoint=None, bert=None, production=False, stress_structure=False):
     generator = random.Random(42)
     torch.manual_seed(42)
     torch.set_float32_matmul_precision('highest')
@@ -34,11 +34,18 @@ def rotation_gate(config, output, *, checkpoint=None, bert=None, production=Fals
     definition = {**config, 'model': {**config['model'], 'attention_backend': 'sdpa'}}
     model, vocabulary, _ = load_model(definition, checkpoint, bert, evaluation=bool(checkpoint))
     model = model.to(device).eval()
-    # Nonzero gates make this check sensitive to direction and coordinate errors.
-    for block in model.encoder.blocks:
-        if block.structure is not None and block.structure.gate == 0:
-            block.structure.gate.fill_(.25)
-    lengths = [174, 8192] + generator.choices(range(174, 8193), k=62) if production else [1, 2, 3, 9, 22, 31, 64, 75]
+    # Exercise the graph independently of the zero-initialization check.
+    graph_probe = stress_structure or not (production or checkpoint or bert)
+    if graph_probe:
+        for block in model.encoder.blocks:
+            if block.structure is not None and block.structure.gate == 0:
+                block.structure.gate.fill_(.25)
+    if production:
+        lengths = [174, 8192] + generator.choices(range(174, 8193), k=62)
+    elif checkpoint or bert:
+        lengths = [174, 256, 384, 512, 640, 768, 896, 1024]
+    else:
+        lengths = [1, 2, 3, 9, 22, 31, 64, 75]
     errors = {'site': 0., 'opening': 0., 'reporter': 0., 'orf': 0.}
     peak_intersection, peak_union = 0, 0
     failures = []
@@ -92,8 +99,11 @@ def rotation_gate(config, output, *, checkpoint=None, bert=None, production=Fals
                             'peak_cuda_bytes': torch.cuda.max_memory_allocated() if production else None})
     peak_iou = peak_intersection / peak_union
     passed = errors['site'] < 1e-5 and errors['opening'] < 1e-5 and errors['reporter'] < 1e-6 and peak_iou == 1 and not failures
-    result = {'status': 'passed' if passed else 'failed', 'scope': 'production_geometry' if production else 'cpu_fixture',
-              'records': len(lengths), 'device': str(device), 'rotation_max_abs_error': errors, 'peak_iou': peak_iou,
+    scope = ('production_geometry' if not graph_probe else 'production_structure_stress') if production else (
+        'cpu_initialized_backbone' if checkpoint or bert else 'cpu_fixture')
+    result = {'status': 'passed' if passed else 'failed', 'scope': scope, 'structure_stress': graph_probe,
+              'records': len(lengths), 'length_range': [min(lengths), max(lengths)],
+              'device': str(device), 'rotation_max_abs_error': errors, 'peak_iou': peak_iou,
               'candidate_mapping_failures': failures, 'benchmark': performance}
     write_json(output, result)
     return result

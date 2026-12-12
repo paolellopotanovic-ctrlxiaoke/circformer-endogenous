@@ -1,0 +1,10 @@
+test_assignment (test_model.Contracts.test_assignment) ... ok
+test_contacts_and_gradients (test_model.Contracts.test_contacts_and_gradients) ... ok
+test_group_action (test_model.Contracts.test_group_action) ... ok
+test_open_and_wrap (test_model.Contracts.test_open_and_wrap) ... ok
+test_short_rings (test_model.Contracts.test_short_rings) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.475s
+
+OK

@@ -1,0 +1,53 @@
+{
+  "screen": {
+    "include": 4090,
+    "projection": 315,
+    "cross_fold": 4,
+    "repeat": 1
+  },
+  "tracks": [
+    "DDX3X",
+    "AGO2",
+    "UPF1",
+    "HNRNPC",
+    "CPSF7",
+    "YTHDC1",
+    "LIN28B",
+    "NUDT21",
+    "TARDBP",
+    "YTHDF1",
+    "ATXN2",
+    "ELAVL1",
+    "DDX3",
+    "RBM15B",
+    "IGF2BP2",
+    "CPSF6",
+    "FMR1",
+    "RPS3",
+    "U2AF2",
+    "SRSF1",
+    "FIP1L1",
+    "PTBP1",
+    "U2AF65",
+    "YTHDF2",
+    "CELF2",
+    "CSTF2T",
+    "ACI",
+    "RBM15",
+    "IGF2BP1",
+    "CAPRIN1"
+  ],
+  "cross_groups": 2,
+  "hosts": 1942,
+  "bases": 2078029,
+  "rbp": 3987,
+  "mod": 3398,
+  "rbp_bases": 2044982,
+  "n_folds": {
+    "0": 712,
+    "1": 761,
+    "2": 990,
+    "3": 796,
+    "4": 831
+  }
+}

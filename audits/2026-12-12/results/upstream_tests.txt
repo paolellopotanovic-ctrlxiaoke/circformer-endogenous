@@ -1,0 +1,12 @@
+test_firewall_rotations (test_pipeline.PipelineTest.test_firewall_rotations) ... ok
+test_matrix (test_pipeline.PipelineTest.test_matrix) ... ok
+test_observed_bsj_is_distinct_from_storage_cut (test_pipeline.PipelineTest.test_observed_bsj_is_distinct_from_storage_cut) ... ok
+test_packed_isolation_and_mlm (test_pipeline.PipelineTest.test_packed_isolation_and_mlm) ... ok
+test_rotation_gate (test_pipeline.PipelineTest.test_rotation_gate) ... ok
+test_site_and_rpf_supervision (test_pipeline.PipelineTest.test_site_and_rpf_supervision) ... ok
+test_training_scoring_and_grouped_report (test_pipeline.PipelineTest.test_training_scoring_and_grouped_report) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 12.612s
+
+OK

@@ -1,0 +1,398 @@
+{
+  "Code": 200,
+  "Data": {
+    "Files": [
+      {
+        "Name": ".gitattributes",
+        "Path": ".gitattributes",
+        "Type": "blob",
+        "Size": 3818,
+        "Sha256": "53b61e55812199dea8ffe90c52485e2ec5e5bdae1eed92cab20063003da14e29"
+      },
+      {
+        "Name": "01_code_and_summary.tar.gz",
+        "Path": "01_code_and_summary.tar.gz",
+        "Type": "blob",
+        "Size": 46682072,
+        "Sha256": "d519595509d29cd72ff5451cc460fae4540dd1cb3365ba894577ce5096f6327a"
+      },
+      {
+        "Name": "02_downstream_benchmarks_and_caches.tar.gz",
+        "Path": "02_downstream_benchmarks_and_caches.tar.gz",
+        "Type": "blob",
+        "Size": 1729058266,
+        "Sha256": "19a4746346ee58f417c374860853ca7b11b930553f21e5825b1d43d4547561eb"
+      },
+      {
+        "Name": "03_pretrained_and_champion_weights.tar.part_aa",
+        "Path": "03_pretrained_and_champion_weights.tar.part_aa",
+        "Type": "blob",
+        "Size": 2097152000,
+        "Sha256": "5a70f6f198a9e91f7f9fcca894f41e447326a8c870dc1aeff3eba4072bd09d51"
+      },
+      {
+        "Name": "03_pretrained_and_champion_weights.tar.part_ab",
+        "Path": "03_pretrained_and_champion_weights.tar.part_ab",
+        "Type": "blob",
+        "Size": 2097152000,
+        "Sha256": "5a198be24b5100ddca86e53deb1745da5bb0af0ec4785a6c357e557b85b3797d"
+      },
+      {
+        "Name": "03_pretrained_and_champion_weights.tar.part_ac",
+        "Path": "03_pretrained_and_champion_weights.tar.part_ac",
+        "Type": "blob",
+        "Size": 424837120,
+        "Sha256": "c30147eb314a44e53102b4f4d0dc0c44e912bcb6de1cad3ebbc212f4f130b404"
+      },
+      {
+        "Name": "04_pretrain_corpus_v6_and_ext480k.tar.part_aa",
+        "Path": "04_pretrain_corpus_v6_and_ext480k.tar.part_aa",
+        "Type": "blob",
+        "Size": 2097152000,
+        "Sha256": "66a3962f87fde859e2d8e9815d73ae9e8a56d544fe04c2e9cf310acc3250e9ef"
+      },
+      {
+        "Name": "04_pretrain_corpus_v6_and_ext480k.tar.part_ab",
+        "Path": "04_pretrain_corpus_v6_and_ext480k.tar.part_ab",
+        "Type": "blob",
+        "Size": 2097152000,
+        "Sha256": "cdcd21542348f270b93cdbeb011ee5449861e2550f7427ccc3bfa2b8389996fe"
+      },
+      {
+        "Name": "04_pretrain_corpus_v6_and_ext480k.tar.part_ac",
+        "Path": "04_pretrain_corpus_v6_and_ext480k.tar.part_ac",
+        "Type": "blob",
+        "Size": 2097152000,
+        "Sha256": "769f3c72597f26615d74baa88560e2d774819739e228dd98ab43f51c072d2a1b"
+      },
+      {
+        "Name": "04_pretrain_corpus_v6_and_ext480k.tar.part_ad",
+        "Path": "04_pretrain_corpus_v6_and_ext480k.tar.part_ad",
+        "Type": "blob",
+        "Size": 2097152000,
+        "Sha256": "dc964f3da33841b3cdbd568213e9e6b282ca34e6b76984f289cbb6b71f984fc5"
+      },
+      {
+        "Name": "04_pretrain_corpus_v6_and_ext480k.tar.part_ae",
+        "Path": "04_pretrain_corpus_v6_and_ext480k.tar.part_ae",
+        "Type": "blob",
+        "Size": 1272586240,
+        "Sha256": "2ed48bd59d29846b1d6390443ed3b3da5342de1454dfc09187c85d1e9c685290"
+      },
+      {
+        "Name": "05_h4_annotations_and_exec_v6_patch.tar.gz",
+        "Path": "05_h4_annotations_and_exec_v6_patch.tar.gz",
+        "Type": "blob",
+        "Size": 39089172,
+        "Sha256": "55722979dc1fab5459e32969cfe9b076a3760c800cff52c4c6451c34c7372307"
+      },
+      {
+        "Name": "06_species_map_and_all_legacy_ckpts.tar",
+        "Path": "06_species_map_and_all_legacy_ckpts.tar",
+        "Type": "blob",
+        "Size": 1338408960,
+        "Sha256": "970740517b88f0d192523302ef1f43633ff97c09d549837e5b8faa0af89e6066"
+      },
+      {
+        "Name": "07_v6_species_map_complete.tar.gz",
+        "Path": "07_v6_species_map_complete.tar.gz",
+        "Type": "blob",
+        "Size": 13993615,
+        "Sha256": "4387257bcd613c33b90e59ba0b6497bdfa47dc5e1162fb24dd0bcab92715013a"
+      },
+      {
+        "Name": "README.md",
+        "Path": "README.md",
+        "Type": "blob",
+        "Size": 1926,
+        "Sha256": "795431e55f677070cdc4a98723adfbfd756bd742510c3fb030fcf0dafd5d65ed"
+      },
+      {
+        "Name": "SHA256SUMS.txt",
+        "Path": "SHA256SUMS.txt",
+        "Type": "blob",
+        "Size": 1492,
+        "Sha256": "45ef7ec7da1fdfbc9e92b948a43044bf162c32804f6a279fa3bae05c04d39987"
+      },
+      {
+        "Name": "10_bsj_multilayer_option_b_20261210.tar.gz",
+        "Path": "updates/20261210_bsj_adapter_option_b/10_bsj_multilayer_option_b_20261210.tar.gz",
+        "Type": "blob",
+        "Size": 82227,
+        "Sha256": "7c509aa18d89b53d40bf86c92f1d0806f58fb45d7e82ba21b0fe0e4f1fdb42cd"
+      },
+      {
+        "Name": "IMPLEMENTATION_AND_CONCLUSION_ZH.md",
+        "Path": "updates/20261210_bsj_adapter_option_b/IMPLEMENTATION_AND_CONCLUSION_ZH.md",
+        "Type": "blob",
+        "Size": 3105,
+        "Sha256": "4c72fdc7e24c82f8e34023bbf33147f2ebc2214392d3c1a6f3b28e461b2fbec9"
+      },
+      {
+        "Name": "OPTION_B_GATE_TABLES.md",
+        "Path": "updates/20261210_bsj_adapter_option_b/OPTION_B_GATE_TABLES.md",
+        "Type": "blob",
+        "Size": 4546,
+        "Sha256": "4b279ffc44ddf90c402f20bb8d836d5d6bf6da9ac7ce44f980ef620de21d6a0f"
+      },
+      {
+        "Name": "SHA256SUMS.txt",
+        "Path": "updates/20261210_bsj_adapter_option_b/SHA256SUMS.txt",
+        "Type": "blob",
+        "Size": 301,
+        "Sha256": "3d35cf8c9d63d481106ac4bd24007f955bde5ba9c1a2faab59399c0867897b59"
+      },
+      {
+        "Name": "09_circwrap_m1_exploratory_pilot_20261210.tar.gz",
+        "Path": "updates/20261210_circwrap_m1_pilot/09_circwrap_m1_exploratory_pilot_20261210.tar.gz",
+        "Type": "blob",
+        "Size": 207204,
+        "Sha256": "78ba24f4360a0b79418fd58c4228935f3b496c47b0c9216b007d4e41f10034e4"
+      },
+      {
+        "Name": "CIRCWRAP_GATE_TABLES.md",
+        "Path": "updates/20261210_circwrap_m1_pilot/CIRCWRAP_GATE_TABLES.md",
+        "Type": "blob",
+        "Size": 1460,
+        "Sha256": "731f49834fd7581c9c55d7a50e701178669aaa16f86ed9fa6c721b41fcb20075"
+      },
+      {
+        "Name": "IMPLEMENTATION_NOTES_ZH.md",
+        "Path": "updates/20261210_circwrap_m1_pilot/IMPLEMENTATION_NOTES_ZH.md",
+        "Type": "blob",
+        "Size": 3051,
+        "Sha256": "75318e76fa7f886d0b2cd62e1cf989e65a15b05c1bcad6ea53cf64c82246250a"
+      },
+      {
+        "Name": "SHA256SUMS.txt",
+        "Path": "updates/20261210_circwrap_m1_pilot/SHA256SUMS.txt",
+        "Type": "blob",
+        "Size": 298,
+        "Sha256": "b3bd5b3487d197f07798714d8027df59ca7d7fe38dec8e17cb036f2216825582"
+      },
+      {
+        "Name": "08_m1_baseline_diagnosis_upgrade_20261210.tar.gz",
+        "Path": "updates/20261210_m1_baseline_upgrade/08_m1_baseline_diagnosis_upgrade_20261210.tar.gz",
+        "Type": "blob",
+        "Size": 325396,
+        "Sha256": "63316c58eff90ddb9b5df69931f35620107b0499bb4e74442e2ffa2a66fd34be"
+      },
+      {
+        "Name": "M1_BASELINE_PROBLEMS_AND_UPGRADES_ZH.md",
+        "Path": "updates/20261210_m1_baseline_upgrade/M1_BASELINE_PROBLEMS_AND_UPGRADES_ZH.md",
+        "Type": "blob",
+        "Size": 7173,
+        "Sha256": "a1f776a7492bdbd4f4d8b8b02ab88a426ccbf7888b54c3016e19eb319752d000"
+      },
+      {
+        "Name": "SHA256SUMS.txt",
+        "Path": "updates/20261210_m1_baseline_upgrade/SHA256SUMS.txt",
+        "Type": "blob",
+        "Size": 221,
+        "Sha256": "3123a54551c6b78ef892142041aeec15c5921c0d17eb8c1fb63fc09cc97a58b5"
+      },
+      {
+        "Name": "11_option_a_measured_verified_pack.tar.gz",
+        "Path": "updates/20261210_option_a_final/11_option_a_measured_verified_pack.tar.gz",
+        "Type": "blob",
+        "Size": 3351978,
+        "Sha256": "01f867dca0c211448c3fe6f38b1ab0d7109b52c6e638178ccc6f73f42653e9ea"
+      },
+      {
+        "Name": "M1_Clean_15k_backbone_inference.pt",
+        "Path": "updates/20261210_option_a_final/M1_Clean_15k_backbone_inference.pt",
+        "Type": "blob",
+        "Size": 340353053,
+        "Sha256": "230f83c47d8454ac83a3152d381a75d9ee7c2c478daca8271443e95b98873742"
+      },
+      {
+        "Name": "M2_LEGACY_Clean_15k_backbone_inference.pt",
+        "Path": "updates/20261210_option_a_final/M2_LEGACY_Clean_15k_backbone_inference.pt",
+        "Type": "blob",
+        "Size": 340353501,
+        "Sha256": "7fca2c497e23dd95f9255af243ddf7077a4ffd1cefee39974dd61c6a97c9feaf"
+      },
+      {
+        "Name": "MEASURED_CONCLUSIONS_ZH.md",
+        "Path": "updates/20261210_option_a_final/MEASURED_CONCLUSIONS_ZH.md",
+        "Type": "blob",
+        "Size": 3932,
+        "Sha256": "e067087c7160aabfc850bd37cc1907743ba18001229453b43b27f443b81f641b"
+      },
+      {
+        "Name": "OPTION_A_MEASURED_RESULTS_ZH.md",
+        "Path": "updates/20261210_option_a_final/OPTION_A_MEASURED_RESULTS_ZH.md",
+        "Type": "blob",
+        "Size": 1007,
+        "Sha256": "fd2ab6d7bd532c05578f12524b46f40aa8ab2b8cc92a715e26bacb22a692a595"
+      },
+      {
+        "Name": "RELEASE_VERIFICATION.json",
+        "Path": "updates/20261210_option_a_final/RELEASE_VERIFICATION.json",
+        "Type": "blob",
+        "Size": 13254,
+        "Sha256": "1c4ae8863d1ae437ef5c4390e3baef95377bae1744a5c15e9426aeabc3f1e938"
+      },
+      {
+        "Name": "SHA256SUMS.txt",
+        "Path": "updates/20261210_option_a_final/SHA256SUMS.txt",
+        "Type": "blob",
+        "Size": 696,
+        "Sha256": "967f5b80500873e2d880773ecee5d337d47ed7b43588334bb5bffd4c73e9c3f9"
+      },
+      {
+        "Name": "verify_option_a_release_v2.py",
+        "Path": "updates/20261210_option_a_final/verify_option_a_release_v2.py",
+        "Type": "blob",
+        "Size": 5601,
+        "Sha256": "08a4cc100c7277666f48236b2f40574f715fb7b2ba4d10bb89f8a8259cf84da6"
+      },
+      {
+        "Name": "12_m1_optimization_verified.tar.gz",
+        "Path": "updates/20261211_m1_optimization/12_m1_optimization_verified.tar.gz",
+        "Type": "blob",
+        "Size": 88615,
+        "Sha256": "a53c0808846a486cfde578521486b6d9df9308f1443b257ef7d043dd6f94dd47"
+      },
+      {
+        "Name": "M1_OPTIMIZATION_RESULTS.md",
+        "Path": "updates/20261211_m1_optimization/M1_OPTIMIZATION_RESULTS.md",
+        "Type": "blob",
+        "Size": 1185,
+        "Sha256": "aabaeaf721964c66fd678b942b7b8b7002997e71886e7b206f7a8304309c42f4"
+      },
+      {
+        "Name": "M1_raw_task_residual_seed42_fold0_trainable.pt",
+        "Path": "updates/20261211_m1_optimization/M1_raw_task_residual_seed42_fold0_trainable.pt",
+        "Type": "blob",
+        "Size": 12418562,
+        "Sha256": "ef49e3129dce0a5d8c9b540cae44e50830175d98c97035f662ed1a074fc72cac"
+      },
+      {
+        "Name": "M1_raw_task_residual_seed42_fold1_trainable.pt",
+        "Path": "updates/20261211_m1_optimization/M1_raw_task_residual_seed42_fold1_trainable.pt",
+        "Type": "blob",
+        "Size": 12418562,
+        "Sha256": "89340c78497fc573ba852eb6c2fa70b18cbd71b539cc993dfbe514190fd9261e"
+      },
+      {
+        "Name": "M1_raw_task_residual_seed42_fold2_trainable.pt",
+        "Path": "updates/20261211_m1_optimization/M1_raw_task_residual_seed42_fold2_trainable.pt",
+        "Type": "blob",
+        "Size": 12418562,
+        "Sha256": "ac042559348a5cc07071f1185378681dd74bc717a23a643cefa36953a6be6e0c"
+      },
+      {
+        "Name": "M1_raw_task_residual_seed42_fold3_trainable.pt",
+        "Path": "updates/20261211_m1_optimization/M1_raw_task_residual_seed42_fold3_trainable.pt",
+        "Type": "blob",
+        "Size": 12418562,
+        "Sha256": "9d789dbf0fc1433c68e61da09e5ced66de00466527d91b2691049ffd8c3821c4"
+      },
+      {
+        "Name": "M1_raw_task_residual_seed42_fold4_trainable.pt",
+        "Path": "updates/20261211_m1_optimization/M1_raw_task_residual_seed42_fold4_trainable.pt",
+        "Type": "blob",
+        "Size": 12418562,
+        "Sha256": "a24fdbee2d36ba906980ded0fad22fc4e76a2951288a06564c357e146edbd83f"
+      },
+      {
+        "Name": "SHA256SUMS.txt",
+        "Path": "updates/20261211_m1_optimization/SHA256SUMS.txt",
+        "Type": "blob",
+        "Size": 759,
+        "Sha256": "7a397ec54a9710e32a85a3e5d228373346b421c042dc9649424e805a63fb6d88"
+      },
+      {
+        "Name": "13_m1_round2_verified.tar.gz",
+        "Path": "updates/20261211_m1_round2/13_m1_round2_verified.tar.gz",
+        "Type": "blob",
+        "Size": 68783040,
+        "Sha256": "f502783754a17bfc7201c0e6c0580912c9921ca78b9114ae8169440695d0736a"
+      },
+      {
+        "Name": "M1_TIS_local_weighted_head.pt",
+        "Path": "updates/20261211_m1_round2/M1_TIS_local_weighted_head.pt",
+        "Type": "blob",
+        "Size": 616114,
+        "Sha256": "1dd94852e7b023b39c5ffb7aa29947f7646b8326b65f052252f396a9e6842e50"
+      },
+      {
+        "Name": "M1_TIS_token_control_head.pt",
+        "Path": "updates/20261211_m1_round2/M1_TIS_token_control_head.pt",
+        "Type": "blob",
+        "Size": 404284,
+        "Sha256": "84b554aa256228f389875ab1545588962d0f9a2d0262d5d1f62c7ab86a70dfb2"
+      },
+      {
+        "Name": "M1_all_lora32_cos12_seed42_fold0_trainable.pt",
+        "Path": "updates/20261211_m1_round2/M1_all_lora32_cos12_seed42_fold0_trainable.pt",
+        "Type": "blob",
+        "Size": 28533090,
+        "Sha256": "1dd2466e0c94b2baba964c5992e5391353c6f9cc3f9cbbb8fbdef488462cdf0d"
+      },
+      {
+        "Name": "M1_all_lora32_cos12_seed42_fold1_trainable.pt",
+        "Path": "updates/20261211_m1_round2/M1_all_lora32_cos12_seed42_fold1_trainable.pt",
+        "Type": "blob",
+        "Size": 28533090,
+        "Sha256": "a8135b39d7e6dae47c2e2b382dd7fe5a44949b763bb24b4d160d11feb7b75108"
+      },
+      {
+        "Name": "M1_all_lora32_cos12_seed42_fold2_trainable.pt",
+        "Path": "updates/20261211_m1_round2/M1_all_lora32_cos12_seed42_fold2_trainable.pt",
+        "Type": "blob",
+        "Size": 28533090,
+        "Sha256": "6a5ffb759929a51c980c482c3b31dee2335e3007609bc4202b98c0e9dc549117"
+      },
+      {
+        "Name": "M1_all_lora32_cos12_seed42_fold3_trainable.pt",
+        "Path": "updates/20261211_m1_round2/M1_all_lora32_cos12_seed42_fold3_trainable.pt",
+        "Type": "blob",
+        "Size": 28533090,
+        "Sha256": "a7235aceeb840635a3270ddd9eda5db7160570a9e0a43e0f85db0c9edc57e8b6"
+      },
+      {
+        "Name": "M1_all_lora32_cos12_seed42_fold4_trainable.pt",
+        "Path": "updates/20261211_m1_round2/M1_all_lora32_cos12_seed42_fold4_trainable.pt",
+        "Type": "blob",
+        "Size": 28533090,
+        "Sha256": "a33db830cc832dc0f4e81f17fe089923db746b17179335e857ff7c2431802880"
+      },
+      {
+        "Name": "MS29_TARGET_PROVENANCE_LIMITATION.json",
+        "Path": "updates/20261211_m1_round2/MS29_TARGET_PROVENANCE_LIMITATION.json",
+        "Type": "blob",
+        "Size": 11964,
+        "Sha256": "a624ee94dbadb8bc8df4e98ed3cda03b4960ec71df05d1780a97bbb330233d98"
+      },
+      {
+        "Name": "ROUND2_CONCLUSION_ZH.md",
+        "Path": "updates/20261211_m1_round2/ROUND2_CONCLUSION_ZH.md",
+        "Type": "blob",
+        "Size": 1220,
+        "Sha256": "61f0810c5a7500a3619fa53274a8f89cfd4a7302929f7da3afc0e85eb8f4bd85"
+      },
+      {
+        "Name": "ROUND2_MEASURED_RESULTS.md",
+        "Path": "updates/20261211_m1_round2/ROUND2_MEASURED_RESULTS.md",
+        "Type": "blob",
+        "Size": 4352,
+        "Sha256": "35d533122fc18e1a5039beaf61e49b3ac9666c9480515fe7c5a4a930cda4fffc"
+      },
+      {
+        "Name": "SHA256SUMS.txt",
+        "Path": "updates/20261211_m1_round2/SHA256SUMS.txt",
+        "Type": "blob",
+        "Size": 1134,
+        "Sha256": "a11ad0acd9b5a9de541bb8ef4a8f85d0cb976ca435c00b8bd19232ce05b6b9a2"
+      }
+    ],
+    "TotalCount": 55
+  },
+  "Message": "success",
+  "PageNumber": 1,
+  "PageSize": 100,
+  "RequestId": "ed8d47e3-feb0-4e53-a84d-f643c7632086",
+  "TotalCount": 62
+}

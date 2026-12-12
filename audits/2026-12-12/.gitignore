@@ -1,0 +1,6 @@
+work/
+source/*
+!source/config.json
+!source/tree.json
+__pycache__/
+*.log

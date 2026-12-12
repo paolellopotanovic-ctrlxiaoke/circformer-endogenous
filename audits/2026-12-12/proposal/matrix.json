@@ -1,0 +1,32 @@
+{
+  "status": "proposed, not trained, not consumed by the legacy CLI",
+  "scope": "Discriminative prediction on observed cohorts. Lock an independent test set before choosing arms.",
+  "development": {
+    "folds": 5, "validation": "(outer+1) mod 5", "seeds": [42, 43, 44],
+    "groups": ["host", "rotation equivalence", "sequence homology component"],
+    "initial_radius": 16, "initial_global_queries": 8,
+    "same_update_plan": true,
+    "report": ["OOF predictions", "candidate recall", "seeds", "trainable parameters", "tokens", "latency", "peak bytes"]
+  },
+  "context_arms": [
+    {"id":"C0","encoder":"local-only frozen M1 + 1-3mer","readout":"within-ring ridge","role":"reference"},
+    {"id":"C1","encoder":"whole frozen M1 + 1-3mer","readout":"ridge","role":"reference"},
+    {"id":"C2","encoder":"relative neighborhoods with open ends + global queries","junction":"off","readout":"factorized"},
+    {"id":"C3","encoder":"relative neighborhoods with circular wrap + global queries","junction":"off","readout":"factorized"},
+    {"id":"C4","encoder":"same as C3 except a matched donor at the wrap","junction":"off","readout":"factorized","donors":"same partition, different host, matched length, repeat permutations"},
+    {"id":"C5","encoder":"same as C3","junction":"trusted BSJ, compare matched pseudo landmark and shuffled BSJ under equal budget","readout":"factorized"}
+  ],
+  "primary_contrasts": [
+    {"arm":"C3","against":"C0","endpoint":"two-region two-protein assignment accuracy","unit":"ring"},
+    {"arm":"C3","against":"C4","endpoint":"equidistant BSJ-side matched accuracy","unit":"ring"}
+  ],
+  "secondary_contrasts": ["C3-C2", "C5-C3", "C5 true versus pseudo BSJ", "near versus matched internal sites", "independent fixed candidates versus supplied intervals"],
+  "transfer_arms": [
+    {"id":"M0","sharing":"none","reference":"separate single-task fits"},
+    {"id":"M1","sharing":"encoder + equal task weights"},
+    {"id":"M2","sharing":"early layers + per-task adapters and calibration"}
+  ],
+  "controls": ["position-only", "ring-constant", "1-4mer", "mean of other protein tracks", "best local fusion", "domain baseline with matched input"],
+  "cost": {"batch_caps":[8,64],"additional_optimized_batch":true,"deduplicate_candidates":true,"include_preprocessing":true,"vary":["candidate count","overlap","ring length"]},
+  "inference": {"cluster":"host/rotation/homology component","paired_replicates":2000,"shared_weights_across_seeds":true,"two_primary_tests":"Holm","test_access":"one locked evaluation after selection"}
+}

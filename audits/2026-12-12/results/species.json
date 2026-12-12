@@ -1,0 +1,48 @@
+{
+  "positive_sources": {
+    "human": 1848,
+    "mouse": 403,
+    "rat": 112,
+    "worm": 49,
+    "fly": 1,
+    "human+mouse": 1
+  },
+  "table3a_negative": 2459,
+  "bg2_negative": 2457,
+  "shared_background": 35,
+  "historical_raw_overlap": 16,
+  "historical_rotation_overlap": 571,
+  "human_n": 4307,
+  "human_rotation_overlap": 0,
+  "M1_mixed_auc": 0.7400511722826013,
+  "M1_human_filter_only_auc": 0.7358347901251521,
+  "e5": {
+    "mouse": {
+      "n": 818,
+      "conflicting_groups": 12,
+      "retained_positive": 397,
+      "retained_bg": 397,
+      "uncanonical_pos": 396,
+      "uncanonical_bg": 0,
+      "cut_auc": 0.9987405541561714
+    },
+    "rat": {
+      "n": 222,
+      "conflicting_groups": 2,
+      "retained_positive": 109,
+      "retained_bg": 109,
+      "uncanonical_pos": 108,
+      "uncanonical_bg": 0,
+      "cut_auc": 0.9954128440366973
+    },
+    "worm": {
+      "n": 51,
+      "conflicting_groups": 0,
+      "retained_positive": 51,
+      "retained_bg": 0,
+      "uncanonical_pos": 51,
+      "uncanonical_bg": 0,
+      "cut_auc": null
+    }
+  }
+}

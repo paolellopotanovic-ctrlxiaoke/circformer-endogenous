@@ -1,0 +1,15 @@
+{
+  "wrap_fp32_max_prob_err": 2.771615982055664e-06,
+  "saved_bf16_mean_prob_error": 0.0026879182551056147,
+  "saved_bf16_max_prob_error": 0.015055596828460693,
+  "open_fp32_max_prob_err": 2.771615982055664e-06,
+  "sample_indexes": [
+    0,
+    37,
+    137,
+    290,
+    401,
+    501,
+    602
+  ]
+}

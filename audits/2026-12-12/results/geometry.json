@@ -1,0 +1,11 @@
+{
+  "n": 11970,
+  "multi": 11063,
+  "fraction_multi": 0.9242272347535505,
+  "median_width": 116.0,
+  "median_tracks": 11.0,
+  "multi_positive_fraction": 0.9976765580695491,
+  "positive_cells": 29637926,
+  "edge_cells": 106340,
+  "rbp_edge_cells": 103662
+}
